@@ -2,7 +2,7 @@
 
 I build and ship web products at [Basilpot](https://basilpot.com).
 
-- [**Wepilo**](https://wepilo.app): content system for travel agencies. Holds trips, departure dates, pages and translations, and your website shows them.
+- [**Wepilo**](https://wepilo.app): content system for travel agencies.
 - [**Launchbunch**](https://launchbunch.com): business reviews where each reviewer has a trust score.
 - [**TravelFast**](https://travelfast.app): peer-to-peer vehicle rental marketplace.
 - [**Reviewpot**](https://review.basilpot.com): QR page where customers pick options and get a review draft to edit and post.
