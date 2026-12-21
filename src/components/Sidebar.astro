@@ -21,6 +21,7 @@ const Tagline = Astro.url.pathname === '/' ? 'h1' : 'p';
     <Pill href="/writing/">More</Pill>
     <ul class="socials">
       {elsewhere.map((item) => <li><a href={item.url}>{item.name}</a></li>)}
+      <li><a href="/credits/">Credits</a></li>
     </ul>
   </section>
 </div>

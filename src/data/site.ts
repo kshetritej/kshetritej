@@ -3,8 +3,8 @@ export const CONTACT = 'https://cal.com/heytej/15min';
 export const work = [
   {
     slug: 'wepilo',
-    artId: 10481,
-    art: 'Frederic Edwin Church, Heart of the Andes, 1859',
+    artId: 10154,
+    art: 'Albert Bierstadt, The Rocky Mountains, Lander’s Peak, 1863',
     name: 'Wepilo',
     url: 'https://wepilo.app/',
     line: 'Content system for travel agencies',
@@ -16,14 +16,6 @@ export const work = [
     name: 'Launchbunch',
     url: 'https://launchbunch.com',
     line: 'Reviews you can trust',
-  },
-  {
-    slug: 'travelfast',
-    artId: 10497,
-    art: 'Thomas Cole, The Oxbow, 1836',
-    name: 'TravelFast',
-    url: 'https://travelfast.app',
-    line: 'Rent vehicles from locals',
   },
   {
     slug: 'reviewpot',
@@ -40,6 +32,22 @@ export const work = [
     name: 'Fullbleed',
     url: 'https://fullbleed.basilpot.com',
     line: 'Site content without a CMS',
+  },
+  {
+    slug: 'links',
+    artId: 10481,
+    art: 'Frederic Edwin Church, Heart of the Andes, 1859',
+    name: 'Links',
+    url: 'https://links.basilpot.com/',
+    line: 'One link for everything',
+  },
+  {
+    slug: 'travelfast',
+    artId: 10497,
+    art: 'Thomas Cole, The Oxbow, 1836',
+    name: 'TravelFast',
+    url: 'https://travelfast.app',
+    line: 'Rent vehicles from locals',
   },
 ];
 
