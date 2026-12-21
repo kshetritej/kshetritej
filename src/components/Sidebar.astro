@@ -1,0 +1,41 @@
+---
+import { elsewhere } from '../data/site';
+import { getPosts } from '../lib/articles';
+import ArticleList from './ArticleList.astro';
+import Pill from './Pill.astro';
+
+const posts = await getPosts();
+// The tagline is the page heading on the home page only; other pages have their own.
+const Tagline = Astro.url.pathname === '/' ? 'h1' : 'p';
+---
+
+<div class="left">
+  <section class="intro">
+    <Tagline class="tagline">I build and ship<br />web products.</Tagline>
+    <p class="mono">Fullstack developer in Pokhara, Nepal, working at <a href="https://basilpot.com" target="_blank" rel="noreferrer">Basilpot</a>. I write about whatever holds my attention.</p>
+  </section>
+
+  <section class="writing">
+    <h2 class="heading marginalia">( marginalia )</h2>
+    <ArticleList posts={posts.slice(0, 5)} />
+    <Pill href="/writing/">More</Pill>
+    <ul class="socials">
+      {elsewhere.map((item) => <li><a href={item.url}>{item.name}</a></li>)}
+    </ul>
+  </section>
+</div>
+
+<style>
+  .left { grid-area: left; position: sticky; top: 0; max-height: 100vh; overflow-y: auto; scrollbar-width: none; margin-block: -4rem; padding-block: 4rem 2rem; }
+  .writing { margin-top: 4rem; }
+  .tagline { margin: 0; font: 400 1.25rem/1.35 var(--mono); letter-spacing: 0; }
+  .socials a:hover { color: var(--accent); }
+  .mono { margin-block: 1rem 1.5rem; color: var(--faint); font: 0.8125rem/1.8 var(--mono); }
+  .socials { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin: 2.5rem 0 0; padding: 0; list-style: none; font-size: 0.875rem; }
+  @media (max-width: 62rem) {
+    /* Home reads intro, work, writing. Every other page shows its own content first. */
+    .left { display: contents; }
+    .intro { grid-area: intro; }
+    .writing { grid-area: writing; margin-top: 0; }
+  }
+</style>

@@ -1,0 +1,20 @@
+---
+import { formatTime, type Post } from '../lib/articles';
+
+interface Props {
+  posts: Post[];
+}
+
+const { posts } = Astro.props;
+---
+
+<ul class="rows">
+  {posts.map((post) => (
+    <li>
+      <a href={`/${post.slug}/`}>
+        {post.title}
+        <time datetime={post.published.toISOString()}>{formatTime(post.published)}</time>
+      </a>
+    </li>
+  ))}
+</ul>
