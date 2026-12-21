@@ -1,0 +1,15 @@
+---
+import { getPosts } from '../lib/articles';
+import Article from '../layouts/Article.astro';
+
+export async function getStaticPaths() {
+  return (await getPosts()).map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+---
+
+<Article post={post} />
