@@ -1,0 +1,15 @@
+---
+import ArticleList from '../../components/ArticleList.astro';
+import Base from '../../layouts/Base.astro';
+import { getPosts } from '../../lib/articles';
+
+const posts = await getPosts();
+---
+
+<Base title="Marginalia" description="Personal essays, observations, technical notes, and things I want to remember.">
+  <div class="page">
+    <h1 class="marginalia">( marginalia )</h1>
+    <p class="lede">Personal essays, passing observations, technical notes, and things I want to remember.</p>
+    <ArticleList posts={posts} />
+  </div>
+</Base>

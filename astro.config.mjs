@@ -1,6 +1,8 @@
-import { defineConfig, passthroughImageService } from "astro/config";
+import sitemap from '@astrojs/sitemap';
+import { defineConfig } from 'astro/config';
 
-// No images on this site, so skip sharp entirely.
 export default defineConfig({
-  image: { service: passthroughImageService() },
+  site: 'https://kshetritej.com.np',
+  trailingSlash: 'always',
+  integrations: [sitemap()],
 });

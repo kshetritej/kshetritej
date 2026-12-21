@@ -1,0 +1,61 @@
+export const CONTACT = 'https://cal.com/heytej/15min';
+
+export const work = [
+  {
+    slug: 'wepilo',
+    artId: 10481,
+    art: 'Frederic Edwin Church, Heart of the Andes, 1859',
+    name: 'Wepilo',
+    url: 'https://wepilo.app/',
+    line: 'Content system for travel agencies',
+  },
+  {
+    slug: 'launchbunch',
+    artId: 435683,
+    art: 'Arnold Böcklin, Island of the Dead, 1880',
+    name: 'Launchbunch',
+    url: 'https://launchbunch.com',
+    line: 'Reviews you can trust',
+  },
+  {
+    slug: 'travelfast',
+    artId: 10497,
+    art: 'Thomas Cole, The Oxbow, 1836',
+    name: 'TravelFast',
+    url: 'https://travelfast.app',
+    line: 'Rent vehicles from locals',
+  },
+  {
+    slug: 'reviewpot',
+    artId: 436535,
+    art: 'Vincent van Gogh, Wheat Field with Cypresses, 1889',
+    name: 'Reviewpot',
+    url: 'https://review.basilpot.com',
+    line: 'Reviews made easy',
+  },
+  {
+    slug: 'fullbleed',
+    artId: 438417,
+    art: 'Caspar David Friedrich, Two Men Contemplating the Moon, c. 1825–30',
+    name: 'Fullbleed',
+    url: 'https://fullbleed.basilpot.com',
+    line: 'Site content without a CMS',
+  },
+];
+
+export const elsewhere = [
+  { name: 'GitHub', url: 'https://github.com/kshetritej' },
+  { name: 'X', url: 'https://x.com/kshetritej_' },
+  { name: 'LinkedIn', url: 'https://linkedin.com/in/kshetritej' },
+  { name: 'Pinterest', url: 'https://pinterest.com/kshetritej' },
+];
+
+/** Books on the "currently reading" shelf. */
+export const reading = [
+  {
+    title: 'The Principal Upaniṣads',
+    author: 'S. Radhakrishnan',
+    cover: '/images/books/principal-upanisads.jpg',
+    url: 'https://booksmandala.com/books/the-principal-upanishads-edited-with-introduction-text-translation-and-notes-26373',
+  },
+];

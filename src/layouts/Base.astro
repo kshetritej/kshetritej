@@ -1,0 +1,176 @@
+---
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@fontsource/ibm-plex-mono/latin-600.css';
+import '@fontsource/redaction-35/latin-400.css';
+import Sidebar from '../components/Sidebar.astro';
+import Shelf from '../components/Shelf.astro';
+import Trail from '../components/Trail.astro';
+import { CONTACT } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  kind?: 'website' | 'article';
+  published?: Date;
+  updated?: Date;
+  tags?: string[];
+  image?: string;
+}
+
+const {
+  title: rawTitle,
+  description: rawDescription = 'Tej Kshetri builds and ships web products. Work, essays and technical notes.',
+  kind = 'website',
+  published,
+  updated,
+  tags,
+  image,
+} = Astro.props;
+// Titles and descriptions in the page's metadata are all lowercase.
+const title = rawTitle?.toLowerCase();
+const description = rawDescription.toLowerCase();
+const pageTitle = (rawTitle ? `${title} | Tej Kshetri` : 'Tej Kshetri | human in the loop').toLowerCase();
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
+const socialImage = Astro.site && new URL(image ?? `${base}/favicon.png`, Astro.site);
+const author = { '@type': 'Person', name: 'Tej Kshetri', url: 'https://kshetritej.com.np/' };
+const structuredData = kind === 'article'
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      headline: title,
+      description,
+      url: canonical?.href,
+      mainEntityOfPage: canonical && { '@type': 'WebPage', '@id': canonical.href },
+      image: socialImage?.href,
+      datePublished: published?.toISOString(),
+      dateModified: (updated ?? published)?.toISOString(),
+      author,
+      publisher: author,
+      keywords: tags?.join(', '),
+    }
+  : {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: 'tej kshetri',
+      url: Astro.site?.href,
+      description,
+      author,
+    };
+const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c');
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Tej Kshetri" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <link rel="icon" type="image/png" sizes="512x512" href={`${base}/favicon.png`} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content={kind} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="tej kshetri" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {socialImage && <meta property="og:image" content={socialImage} />}
+    {!image && <meta property="og:image:type" content="image/png" />}
+    {!image && <meta property="og:image:width" content="512" />}
+    {!image && <meta property="og:image:height" content="512" />}
+    <meta property="og:image:alt" content="tej kshetri" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    {socialImage && <meta name="twitter:image" content={socialImage} />}
+    <meta name="twitter:image:alt" content="tej kshetri" />
+    {kind === 'article' && published && <meta property="article:published_time" content={published.toISOString()} />}
+    {kind === 'article' && updated && <meta property="article:modified_time" content={updated.toISOString()} />}
+    {kind === 'article' && <meta property="article:author" content="https://kshetritej.com.np/" />}
+    {kind === 'article' && tags?.map((tag) => <meta property="article:tag" content={tag} />)}
+    <link rel="alternate" type="application/rss+xml" title="tej kshetri writing" href={`${base}/rss.xml`} />
+    <link rel="sitemap" href={`${base}/sitemap-index.xml`} />
+    <script type="application/ld+json" set:html={structuredDataJson} />
+  </head>
+  <body>
+    <header class="nav">
+      <a href="/#work" aria-label="Work" data-tip="work"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h24v24H4z"/><path d="M16 4 28 16 16 28 4 16z"/><path d="M13 13h6v6h-6z" fill="currentColor"/></svg></a>
+      <a href="/writing/" aria-label="Marginalia" data-tip="marginalia"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="16" cy="16" r="12"/><path d="M16 4v24"/><path d="M16 4a12 12 0 0 1 0 24z" fill="currentColor"/><circle cx="10.5" cy="16" r="2" fill="currentColor"/></svg></a>
+      <a class="call" href={CONTACT}>Book a 15 min call<small>cal.com/heytej/15min</small></a>
+      <Shelf />
+    </header>
+    <div class:list={["layout", { home: Astro.url.pathname === '/' }]}>
+      <Sidebar />
+      <main><slot /></main>
+    </div>
+    <Trail />
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    color-scheme: light;
+    --ink: #111;
+    --accent: crimson;
+    --faint: #6b6b6b;
+    --gutter: clamp(1.25rem, 3vw, 2.5rem);
+    --mono: 'IBM Plex Mono', ui-monospace, monospace;
+    font-family: var(--mono);
+    background: #fff;
+    color: var(--ink);
+  }
+  * { box-sizing: border-box; }
+  ::selection { background: var(--accent); color: #fff; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  main a, .left a { text-decoration-color: var(--accent); }
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  /* Left sidebar, content, and an empty column that the fixed navigation sits in. */
+  .layout { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr) minmax(0, 1fr); grid-template-areas: 'left main .'; align-items: start; column-gap: clamp(1.5rem, 4vw, 4rem); padding: 4rem var(--gutter); }
+  main { grid-area: main; }
+  a { color: inherit; text-underline-offset: 0.2em; }
+  h1, h2, h3 { margin: 0; line-height: 1.2; letter-spacing: -0.02em; font-weight: 600; }
+
+  /* Navigation sits in the right column, the same width as the home page's left one. */
+  .nav { position: fixed; top: 4rem; right: var(--gutter); width: calc((100% - 2 * var(--gutter) - 2 * clamp(1.5rem, 4vw, 4rem)) / 4.4); display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0 1.75rem; max-height: calc(100vh - 4rem); overflow-y: auto; scrollbar-width: none; margin-right: -0.5rem; padding-inline: 0.5rem; margin-left: -0.5rem; box-sizing: content-box; }
+  .nav a { padding: 0.9rem 0; }
+  .nav a { text-decoration: none; }
+  .nav .call { flex-basis: 100%; margin-top: 2rem; padding: 0.9rem; border: 1px solid var(--accent); background: var(--accent); color: #fff; font-weight: 600; font-size: 0.875rem; }
+  .nav .call small { display: block; font-weight: 400; color: #fff; overflow-wrap: anywhere; }
+  .nav .call:hover { text-decoration: none; background: #a80f2e; border-color: #a80f2e; }
+  .nav a:not(.call):hover { color: var(--accent); }
+  .nav a:not(.call):hover svg { transform: rotate(45deg); }
+  .nav a[data-tip] { position: relative; }
+  .nav a[data-tip]::after { content: attr(data-tip); position: absolute; top: calc(100% - 0.5rem); left: 0; z-index: 1; padding: 0.15rem 0.5rem; background: var(--ink); color: #fff; font-size: 0.75rem; white-space: nowrap; opacity: 0; pointer-events: none; }
+  .nav a[data-tip]:hover::after, .nav a[data-tip]:focus-visible::after { opacity: 1; }
+  .nav svg { display: block; transition: transform 0.2s; }
+
+  h1.marginalia, h2.marginalia { color: var(--accent); font: 400 1.5rem/1.3 'Redaction 35', Georgia, serif; text-transform: lowercase; letter-spacing: 0; }
+  .heading { font-size: 1.5rem; padding-bottom: 1rem; }
+  .rows { margin: 0 0 1.5rem; padding: 0; list-style: none; border-top: 1px solid var(--ink); }
+  .rows li { border-bottom: 1px solid var(--ink); }
+  .rows a { display: block; padding: 0.9rem 0; font-size: 0.875rem; text-decoration: none; }
+  .rows a:hover { color: var(--accent); text-decoration: underline; }
+  .rows time { display: block; color: var(--faint); font-size: 0.8125rem; }
+
+  .pill { display: inline-flex; justify-content: center; align-items: center; min-width: 11rem; padding: 0.5rem 1.25rem; border: 1px solid var(--ink); font-weight: 600; font-size: 0.875rem; text-decoration: none; }
+  .pill:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  .page { max-width: 46rem; margin-inline: auto; }
+  .page h1 { font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.3; margin-bottom: 1.25rem; }
+  @media (max-width: 62rem) {
+    html { scroll-padding-top: 5rem; }
+    .nav { position: sticky; top: 0; z-index: 1; width: auto; margin: 0; box-sizing: border-box; justify-content: space-between; gap: 1rem; padding: 1.1rem var(--gutter); background: #fff; border-top: 0; border-bottom: 1px solid var(--ink); }
+    .nav a { padding: 0; border: 0; }
+    .nav a[data-tip]::after { display: none; }
+    .nav .call { flex-basis: auto; margin: 0; padding: 0.35rem 0.75rem; }
+    .nav .call small { display: none; }
+    .nav { align-items: center; }
+    .layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'main' 'intro' 'writing'; row-gap: 4rem; padding-block: 2.5rem; }
+    .layout.home { grid-template-areas: 'intro' 'main' 'writing'; }
+  }
+  .lede { color: var(--faint); margin-bottom: 2.5rem; }
+</style>

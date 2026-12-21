@@ -1,0 +1,76 @@
+---
+import { reading } from '../data/site';
+
+const [book] = reading;
+---
+
+<div class="shelf" data-title={book.title} data-author={book.author}>
+  <h2 class="marginalia">( lectio )</h2>
+  <div class="view">
+    <a href={book.url} target="_blank" rel="noreferrer" title={`${book.title}, ${book.author}`}>
+      <img src={book.cover} alt={`${book.title} by ${book.author}`} width="454" height="710" />
+    </a>
+  </div>
+  <div class="modes" role="group" aria-label="Cursor mode">
+    <button type="button" data-mode="point" aria-pressed="true" aria-label="Pointer: open the book" title="Pointer">
+      <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M4 1v12l3-3 2 5 2-1-2-4h4z" fill="currentColor" /></svg>
+    </button>
+    <button type="button" data-mode="hand" aria-pressed="false" aria-label="Hand: use your camera to move the book" title="Hand (uses your camera)">
+      <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M5 3h2v5h.5V1h2v7h.5V2h2v6h.5V4h2v7l-2 4H7L2 9V7h2l1 2z" fill="currentColor" /></svg>
+    </button>
+  </div>
+  <p role="status"></p>
+  <div class="air" hidden>
+    <canvas></canvas>
+    <canvas aria-hidden="true"></canvas>
+    <p></p>
+    <button type="button" class="close">Turn camera off</button>
+  </div>
+</div>
+
+<script>
+  // three.js is only fetched on screens wide enough to show the shelf.
+  const wide = window.matchMedia('(min-width: 62.01rem)');
+  const start = async () => {
+    if (!wide.matches) return;
+    wide.removeEventListener('change', start);
+    const { mountShelf } = await import('../scripts/shelf');
+    document.querySelectorAll<HTMLElement>('.shelf').forEach(mountShelf);
+  };
+  wide.addEventListener('change', start);
+  start();
+</script>
+
+<style>
+  .shelf { flex-basis: 100%; margin-top: 2.5rem; }
+  h2.marginalia { font-size: 1.25rem; margin-bottom: 1rem; }
+  .view { position: relative; border: 1px solid var(--ink); }
+  .view a { display: block; padding: 1rem; }
+  .view img { display: block; width: 7rem; height: auto; margin-inline: auto; }
+  .modes { display: none; gap: 0.5rem; margin-top: 0.5rem; }
+  button { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; padding: 0; border: 1px solid var(--ink); background: #fff; color: var(--ink); cursor: pointer; }
+  button[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  /* Once the 3D view is running, the plain cover becomes an invisible link over it. */
+  .live .view { height: 19rem; overflow: hidden; }
+  .live .view :global(canvas) { display: block; width: 100%; height: 100%; }
+  p { margin: 0.5rem 0 0; min-height: 1lh; color: var(--faint); font-size: 0.75rem; }
+  .live .view a { position: absolute; inset: 0; padding: 0; opacity: 0; }
+  .live .modes { display: flex; }
+  .live.hand .view { cursor: grab; touch-action: none; }
+  .live.hand .view:active { cursor: grabbing; }
+  .live.hand .view a { pointer-events: none; }
+
+  /* Full screen layer for hand mode. The page stays usable beneath it. */
+  .air { position: fixed; inset: 0; z-index: 10; pointer-events: none; }
+  .air { transition: background-color 0.6s ease; }
+  .air.holding { background: rgb(255 255 255 / 0.9); }
+  .air.leaving p, .air.leaving .close { display: none; }
+  .air canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .air p { position: absolute; inset: auto 1rem 4.5rem; margin: 0 auto; max-width: 40rem; text-align: center; font-size: 0.875rem; color: var(--ink); }
+  .air .close { position: absolute; bottom: 1.25rem; left: 50%; translate: -50% 0; width: auto; padding: 0 1.25rem; pointer-events: auto; font: 600 0.875rem var(--mono); }
+
+  @media (max-width: 62rem) {
+    .shelf { display: none; }
+  }
+</style>
