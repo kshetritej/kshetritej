@@ -9,7 +9,7 @@ const posts = await getPosts();
 const Tagline = Astro.url.pathname === '/' ? 'h1' : 'p';
 ---
 
-<div class="left">
+<div class:list={["left", { other: Astro.url.pathname !== "/" }]}>
   <section class="intro">
     <Tagline class="tagline">I build and ship<br />web products.</Tagline>
     <p class="mono">Fullstack developer in Pokhara, Nepal, working at <a href="https://basilpot.com" target="_blank" rel="noreferrer">Basilpot</a>. I write about whatever holds my attention.</p>
@@ -36,6 +36,7 @@ const Tagline = Astro.url.pathname === '/' ? 'h1' : 'p';
   @media (max-width: 62rem) {
     /* Home reads intro, work, writing. Every other page shows its own content first. */
     .left { display: contents; }
+    .left.other { display: none; }
     .intro { grid-area: intro; }
     .writing { grid-area: writing; margin-top: 0; }
   }

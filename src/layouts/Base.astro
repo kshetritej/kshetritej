@@ -104,7 +104,7 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
       <a class="call" href={CONTACT}>Book a 15 min call<small>cal.com/heytej/15min</small></a>
       <Shelf />
     </header>
-    <div class:list={["layout", { home: Astro.url.pathname === '/' }]}>
+    <div class:list={["layout", { home: Astro.url.pathname === '/', other: Astro.url.pathname !== '/' }]}>
       <Sidebar />
       <main><slot /></main>
     </div>
@@ -172,6 +172,8 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
     .nav { align-items: center; }
     .layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'main' 'intro' 'writing'; row-gap: 4rem; padding-block: 2.5rem; }
     .layout.home { grid-template-areas: 'intro' 'main' 'writing'; }
+    /* The sidebar is the home page's intro on phones; other pages don't repeat it. */
+    .layout.other { grid-template-areas: 'main'; }
   }
   .lede { color: var(--faint); margin-bottom: 2.5rem; }
 </style>
