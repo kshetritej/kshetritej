@@ -4,7 +4,7 @@ import '@fontsource/ibm-plex-mono/latin-600.css';
 import '@fontsource/redaction-35/latin-400.css';
 import Sidebar from '../components/Sidebar.astro';
 import Shelf from '../components/Shelf.astro';
-import Petals from '../components/Petals.astro';
+import Leaves from '../components/Leaves.astro';
 import { CONTACT } from '../data/site';
 
 interface Props {
@@ -110,7 +110,7 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
       <Sidebar />
       <main><slot /></main>
     </div>
-    <Petals />
+    <Leaves />
   </body>
 </html>
 
