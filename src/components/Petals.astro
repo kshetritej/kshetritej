@@ -1,0 +1,96 @@
+<canvas class="petals" aria-hidden="true"></canvas>
+
+<script>
+  // A few crimson petals drift down behind the page, whatever the cursor does.
+  type Petal = { x: number; y: number; size: number; fall: number; sway: number; phase: number; pace: number; angle: number; spin: number; shade: number; alpha: number };
+
+  const canvas = document.querySelector<HTMLCanvasElement>('canvas.petals')!;
+  const pen = canvas.getContext('2d')!;
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const between = (low: number, high: number) => low + Math.random() * (high - low);
+  let petals: Petal[] = [];
+  let width = 0;
+  let height = 0;
+  let then = 0;
+  let frame = 0;
+
+  function grow(y: number): Petal {
+    return {
+      x: between(0, width),
+      y,
+      size: between(7, 13),
+      fall: between(14, 32),
+      sway: between(8, 26),
+      phase: between(0, Math.PI * 2),
+      pace: between(0.4, 0.9),
+      angle: between(0, Math.PI * 2),
+      spin: between(-0.5, 0.5),
+      shade: between(42, 58),
+      alpha: between(0.45, 0.85),
+    };
+  }
+
+  function resize() {
+    const dpr = window.devicePixelRatio;
+    const before = width;
+    width = canvas.clientWidth;
+    height = canvas.clientHeight;
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    pen.setTransform(dpr, 0, 0, dpr, 0, 0);
+    // Keep them spread out when the window changes width.
+    if (before) for (const one of petals) one.x *= width / before;
+    const count = Math.max(6, Math.min(16, Math.round(width / 100)));
+    while (petals.length < count) petals.push(grow(between(-height, height)));
+    petals.length = count;
+  }
+
+  function draw(now: number) {
+    const s = Math.max(0, Math.min(now - then, 50)) / 1000;
+    then = now;
+    pen.clearRect(0, 0, width, height);
+    petals.forEach((one, i) => {
+      one.y += one.fall * s;
+      one.phase += one.pace * s;
+      one.angle += one.spin * s;
+      if (one.y > height + 30) {
+        petals[i] = grow(between(-120, -30));
+        return;
+      }
+      const { size } = one;
+      pen.save();
+      pen.translate(one.x + Math.sin(one.phase) * one.sway, one.y);
+      pen.rotate(one.angle + Math.sin(one.phase) * 0.5);
+      // Narrowing and widening reads as the petal turning over in the air.
+      pen.scale(0.35 + 0.65 * Math.abs(Math.cos(one.phase * 0.8)), 1);
+      pen.fillStyle = `hsl(348 83% ${one.shade}% / ${one.alpha})`;
+      pen.beginPath();
+      pen.moveTo(0, size);
+      pen.bezierCurveTo(-size, size * 0.3, -size * 0.8, -size, -size * 0.15, -size * 0.9);
+      pen.lineTo(0, -size * 0.65); // the notch at the tip
+      pen.lineTo(size * 0.15, -size * 0.9);
+      pen.bezierCurveTo(size * 0.8, -size, size, size * 0.3, 0, size);
+      pen.fill();
+      pen.restore();
+    });
+    frame = requestAnimationFrame(draw);
+  }
+
+  function start() {
+    cancelAnimationFrame(frame);
+    pen.clearRect(0, 0, width, height);
+    if (still.matches) return;
+    then = performance.now();
+    frame = requestAnimationFrame(draw);
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+  still.addEventListener('change', start);
+  start();
+</script>
+
+<style>
+  /* Behind the text and paintings, so nothing drifts over what is being read. */
+  .petals { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+</style>

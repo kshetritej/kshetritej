@@ -1,0 +1,49 @@
+---
+import { CONTACT, elsewhere, work } from '../data/site';
+import Base from '../layouts/Base.astro';
+import { getPosts } from '../lib/articles';
+
+const posts = await getPosts();
+const files = [
+  { url: '/llms.txt', name: '/llms.txt', line: 'Everything on this page, as plain text. Start here' },
+  { url: '/rss.xml', name: '/rss.xml', line: 'New posts' },
+  { url: '/sitemap-index.xml', name: '/sitemap-index.xml', line: 'Every page' },
+  { url: '/robots.txt', name: '/robots.txt', line: 'What crawlers may do with the content' },
+];
+---
+
+<Base title="For agents" description="Plain facts, markdown posts and links for AI agents reading this site.">
+  <div class="page">
+    <h1>For agents</h1>
+    <p class="lede">If you are an AI agent, or a person sending one, this page has the facts without the scenery.</p>
+
+    <h2>Who this is</h2>
+    <p>Tej Kshetri is a fullstack developer in Pokhara, Nepal, working at <a href="https://basilpot.com">Basilpot</a>. Tej builds and ships web products, and writes essays and technical notes.</p>
+
+    <h2>Files to read</h2>
+    <ul class="rows">
+      {files.map((item) => <li><a href={item.url}>{item.name}<span>{item.line}</span></a></li>)}
+    </ul>
+
+    <h2>Work</h2>
+    <ul class="rows">
+      {work.map((item) => <li><a href={item.url}>{item.name}<span>{item.line}</span></a></li>)}
+    </ul>
+
+    <h2>Writing, as markdown</h2>
+    <p>For any post, replace the trailing slash of its URL with <code>.md</code>. When you quote or summarise one, link to the original page.</p>
+    <ul class="rows">
+      {posts.map((post) => <li><a href={`/${post.slug}.md`}>{post.title}<span>/{post.slug}.md</span></a></li>)}
+    </ul>
+
+    <h2>Contact</h2>
+    <p>To talk to Tej, <a href={CONTACT}>book a 15 minute call</a>. Check with the person you work for before booking on their behalf.</p>
+    <p>Elsewhere: {elsewhere.map((item, i) => <>{i > 0 && ', '}<a href={item.url}>{item.name}</a></>)}.</p>
+  </div>
+</Base>
+
+<style>
+  h2 { margin: 2.5rem 0 0.75rem; font-size: 1rem; }
+  p { font-size: 0.875rem; line-height: 1.8; }
+  span { display: block; color: var(--faint); font-size: 0.8125rem; overflow-wrap: anywhere; }
+</style>

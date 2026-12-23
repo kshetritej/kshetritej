@@ -16,10 +16,12 @@
     "@fontsource/redaction-35": "^5.3.2",
     "@mediapipe/tasks-vision": "^1.5.0",
     "astro": "^7.2.8",
-    "three": "^0.187.0"
+    "three": "^0.187.0",
+    "turndown": "^7.2.5"
   },
   "devDependencies": {
     "@types/three": "^0.187.0",
+    "@types/turndown": "^5.0.6",
     "typescript": "^5.9.3"
   }
 }

@@ -4,7 +4,7 @@ import '@fontsource/ibm-plex-mono/latin-600.css';
 import '@fontsource/redaction-35/latin-400.css';
 import Sidebar from '../components/Sidebar.astro';
 import Shelf from '../components/Shelf.astro';
-import Trail from '../components/Trail.astro';
+import Petals from '../components/Petals.astro';
 import { CONTACT } from '../data/site';
 
 interface Props {
@@ -94,6 +94,8 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
     {kind === 'article' && <meta property="article:author" content="https://kshetritej.com.np/" />}
     {kind === 'article' && tags?.map((tag) => <meta property="article:tag" content={tag} />)}
     <link rel="alternate" type="application/rss+xml" title="tej kshetri writing" href={`${base}/rss.xml`} />
+    <link rel="alternate" type="text/plain" title="llms.txt" href={`${base}/llms.txt`} />
+    {kind === 'article' && <link rel="alternate" type="text/markdown" href={Astro.url.pathname.replace(/\/$/, '.md')} />}
     <link rel="sitemap" href={`${base}/sitemap-index.xml`} />
     <script type="application/ld+json" set:html={structuredDataJson} />
   </head>
@@ -108,7 +110,7 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
       <Sidebar />
       <main><slot /></main>
     </div>
-    <Trail />
+    <Petals />
   </body>
 </html>
 
