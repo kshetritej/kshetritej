@@ -1,9 +1,15 @@
 ---
 import { work } from '../data/site';
 import Base from '../layouts/Base.astro';
+
+const photos = [
+  { url: 'https://wordpress.org/photos/photo/1564064ffc/', name: 'Morning view of Phewa Lake, Pokhara', from: 'WordPress Photos' },
+  { url: 'https://stocksnap.io/photo/annapurnamountainrange-nepal-0F5F92A32D', name: 'Annapurna mountain range', from: 'StockSnap' },
+  { url: 'https://wordpress.org/photos/photo/83462aabd6/', name: 'Fewa Lake, Pokhara', from: 'WordPress Photos' },
+];
 ---
 
-<Base title="Credits" description="Credits for the paintings used on this site.">
+<Base title="Credits" description="Credits for the paintings and photos used on this site.">
   <div class="page">
     <h1>Credits</h1>
     <p class="lede">The paintings on the home page are in the public domain, from <a href="https://www.metmuseum.org/art/collection">The Metropolitan Museum of Art’s</a> open access collection. They are cropped to fit.</p>
@@ -12,9 +18,14 @@ import Base from '../layouts/Base.astro';
         <li><a href={`https://www.metmuseum.org/art/collection/search/${item.artId}`}>{item.art}<span>Used for {item.name}</span></a></li>
       ))}
     </ul>
+    <p class="lede photos">The <a href="/aunlike/">Aunlike</a> screenshots show a sample journal. Its photos are in the public domain (CC0), and its place names come from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>.</p>
+    <ul class="rows">
+      {photos.map((photo) => <li><a href={photo.url}>{photo.name}<span>From {photo.from}</span></a></li>)}
+    </ul>
   </div>
 </Base>
 
 <style>
   span { display: block; color: var(--faint); font-size: 0.8125rem; }
+  .photos { margin-top: 4rem; }
 </style>
