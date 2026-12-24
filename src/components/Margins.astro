@@ -1,0 +1,35 @@
+---
+// Lets readers hide the sidebars. The choice is shared by every page that has this button.
+---
+
+<button type="button" class="margins" aria-pressed="false">hide margins</button>
+<script is:inline>
+  // Runs as the page is read, so a saved choice applies before the sidebars are ever seen.
+  (() => {
+    const root = document.documentElement;
+    const button = document.querySelector('.margins');
+    const set = (hidden) => {
+      root.classList.toggle('no-margins', hidden);
+      button.setAttribute('aria-pressed', String(hidden));
+      button.textContent = hidden ? 'show margins' : 'hide margins';
+    };
+    set(localStorage.getItem('margins') === 'hidden');
+    button.addEventListener('click', () => {
+      const hidden = !root.classList.contains('no-margins');
+      set(hidden);
+      localStorage.setItem('margins', hidden ? 'hidden' : 'shown');
+    });
+  })();
+</script>
+
+<style>
+  .margins { padding: 0.35rem 0.75rem; border: 1px solid var(--ink); background: #fff; color: var(--ink); font: 0.8125rem var(--mono); cursor: pointer; }
+  .margins:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+  /* Hidden rather than removed, so the page stays exactly where it was. */
+  :global(.no-margins .left), :global(.no-margins .nav) { visibility: hidden; }
+  /* Phones have no side margins to clear. */
+  @media (max-width: 62rem) {
+    .margins { display: none; }
+    :global(.no-margins .left), :global(.no-margins .nav) { visibility: visible; }
+  }
+</style>

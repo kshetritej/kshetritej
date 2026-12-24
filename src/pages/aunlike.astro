@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import compose from '../assets/aunlike/compose-dark.png';
 import feed from '../assets/aunlike/feed.png';
 import journal from '../assets/aunlike/journal.png';
+import Margins from '../components/Margins.astro';
 import Base from '../layouts/Base.astro';
 
 const screens = [
@@ -14,7 +15,10 @@ const screens = [
 
 <Base title="Aunlike" description="A private journal for iPhone. One line or one photo, kept with its time and place." image="/images/work/aunlike.jpg">
   <div class="page">
-    <h1>Aunlike</h1>
+    <div class="bar">
+      <h1>Aunlike</h1>
+      <Margins />
+    </div>
     <p class="lede">A private journal for iPhone. One line or one photo, kept with its time and place. Nobody else sees it.</p>
 
     <form action="/aunlike/waitlist" method="post">
@@ -57,6 +61,8 @@ const screens = [
 </script>
 
 <style>
+  .bar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.25rem; }
+  .bar h1 { margin: 0; }
   .lede { margin-bottom: 2rem; }
   label { display: block; margin-bottom: 0.5rem; font-weight: 600; font-size: 0.875rem; }
   form div { display: flex; flex-wrap: wrap; gap: 0.5rem; }
