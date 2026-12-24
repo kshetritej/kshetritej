@@ -1,0 +1,190 @@
+---
+// Aunlike's own page. It keeps the app's look instead of the portfolio's layout.
+import '@fontsource-variable/google-sans';
+import { Image, getImage } from 'astro:assets';
+import annapurna from '../assets/aunlike/annapurna.jpg';
+import composeDark from '../assets/aunlike/compose-dark.png';
+import feed from '../assets/aunlike/feed.png';
+import journal from '../assets/aunlike/journal.png';
+import journalDark from '../assets/aunlike/journal-dark.png';
+import lake from '../assets/aunlike/lake.jpg';
+
+const title = 'Aunlike: a private journal for iPhone';
+const description = 'Post a thought or a photo a day. Aunlike keeps the time and the place, and nobody else sees it. Free for 14 days, then $27 once.';
+const url = new URL('/aunlike/', Astro.site);
+const social = new URL((await getImage({ src: lake, width: 1200, height: 630, fit: 'cover', format: 'jpg' })).src, Astro.site);
+const web = 'https://aunlike.tejghartikshetri.workers.dev';
+
+const missing = ['Likes', 'Comments', 'Followers', 'Sharing', 'Emojis', 'Ads', 'Editing a post', 'Deleting a post'];
+const questions = [
+  ['Who can read my posts?', 'Other people on Aunlike can’t. There are no profiles, no feed of other people and no share button. Posts are stored on Aunlike’s server so they survive a lost phone. They are not end-to-end encrypted.'],
+  ['Why can’t I edit or delete a post?', 'So the journal stays honest. What you wrote that day is what you find later. You will be able to delete your whole account, and everything in it, from the app.'],
+  ['Is the location required?', 'Yes. A photo uses the place saved inside it. Everything else uses where you are, named by area and not by street.'],
+  ['What if I have no signal?', 'Your recent posts stay readable, and an unfinished post is saved on the phone until you can post it.'],
+  ['What about Android?', 'It comes after the iPhone app.'],
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#5646d8" />
+    <link rel="icon" type="image/svg+xml" href="/images/aunlike/icon.svg" />
+    <link rel="canonical" href={url} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={social} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <header class="hero">
+      <Image class="backdrop" src={lake} alt="Rows of wooden boats on Phewa Lake in the early morning" widths={[800, 1400, 2048]} sizes="100vw" loading="eager" fetchpriority="high" quality="high" />
+      <nav>
+        <a class="brand" href="/aunlike/"><img src="/images/aunlike/icon.svg" alt="" width="36" height="36" />Aunlike</a>
+        <a href="#price">Price</a>
+        <a href="#questions">Questions</a>
+      </nav>
+      <div class="pitch">
+        <h1>Your own feed, with nobody else in it</h1>
+        <p>Aunlike is a private journal for iPhone. Post a thought or a photo, and it keeps the time and the place for you.</p>
+        <p class="status">Coming soon to the App Store</p>
+        <p class="small">Already invited? <a href={web}>Open it on the web</a></p>
+      </div>
+      <p class="stamp"><b>Baidam, Pokhara, Nepal</b><br />24 Dec 2026 at 08:12</p>
+      <div class="phone"><Image src={journal} alt="The Aunlike journal: a card for each of the last days, a 9-day streak and today’s photo" widths={[400, 800]} sizes="340px" loading="eager" /></div>
+    </header>
+
+    <main>
+      <section class="write">
+        <div class="phone"><Image src={composeDark} alt="Writing a post in Aunlike, with the place already filled in" widths={[400, 800]} sizes="340px" /></div>
+        <div>
+          <h2>One line is enough</h2>
+          <p>Write something, take a photo, or add one from your gallery. The place fills itself in, so there is nothing to set up and nothing to tag.</p>
+          <p>Pick a time and Aunlike reminds you on the days you haven’t posted yet. Your streak does the rest.</p>
+        </div>
+      </section>
+
+      <section class="stamped">
+        <Image class="backdrop" src={annapurna} alt="Snow peaks above blue hills on a clear morning" widths={[800, 1400, 2000]} sizes="100vw" />
+        <div>
+          <h2>Every photo remembers where it was</h2>
+          <p>An old photo brings its own date and place, if they were saved in it. The stamp is drawn over the picture, and your original is kept clean.</p>
+        </div>
+        <p class="stamp"><b>Sarangkot, Pokhara, Nepal</b><br />22 Dec 2026 at 07:15</p>
+      </section>
+
+      <section class="missing">
+        <h2>What we left out</h2>
+        <ul>{missing.map((item) => <li>{item}</li>)}</ul>
+        <p>There is nobody to impress. A post can be a bad photo and four words, and it still counts.</p>
+      </section>
+
+      <section class="year">
+        <div>
+          <h2>Then you have a year</h2>
+          <p>Scroll back through the days you would otherwise have forgotten, in the order they happened.</p>
+          <p><b>In the works:</b> your year as a book you can print.</p>
+        </div>
+        <div class="phone"><Image src={feed} alt="Scrolling back through earlier days in Aunlike" widths={[400, 800]} sizes="340px" /></div>
+        <div class="phone second"><Image src={journalDark} alt="The Aunlike journal in dark mode" widths={[400, 800]} sizes="340px" /></div>
+      </section>
+
+      <section class="price" id="price">
+        <div>
+          <p class="figure">$27</p>
+          <p class="once">once, not every month</p>
+        </div>
+        <div>
+          <h2>Try it for 14 days first</h2>
+          <p>The app will be free to download. If you want to keep posting after two weeks, you pay once. Whatever you posted stays yours to read either way.</p>
+          <p class="status">Coming soon to the App Store</p>
+        </div>
+      </section>
+
+      <section class="questions" id="questions">
+        <h2>Questions</h2>
+        <dl>{questions.map(([question, answer]) => <div><dt>{question}</dt><dd>{answer}</dd></div>)}</dl>
+      </section>
+    </main>
+
+    <footer>
+      <p>Made by <a href="/">Tej Kshetri</a> in Pokhara, Nepal.</p>
+      <p>The screenshots show a sample journal. Photos are public domain (CC0), from <a href="https://wordpress.org/photos/">WordPress Photos</a>, <a href="https://stocksnap.io/">StockSnap</a> and <a href="https://www.rawpixel.com/">rawpixel</a>. Place names in the app come from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>.</p>
+    </footer>
+  </body>
+</html>
+
+<style>
+  :root { color-scheme: light; --violet: #5646d8; --orange: #ee702e; --olive: #3a370f; --maroon: #7a3735; --ink: #1c1b20; --side: max(5vw, 1.25rem); }
+  * { box-sizing: border-box; min-width: 0; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: #fff; color: var(--ink); font: 1.125rem/1.55 'Google Sans Variable', 'Google Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-underline-offset: 0.2em; }
+  :focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+  h1, h2 { margin: 0; line-height: 1.05; letter-spacing: -0.025em; font-weight: 600; text-wrap: balance; }
+  h1 { font-size: clamp(2.5rem, 5.6vw, 4.5rem); }
+  h2 { font-size: clamp(2rem, 4vw, 3.25rem); }
+  p { margin: 1.25rem 0 0; max-width: 34rem; text-wrap: pretty; }
+
+  .backdrop { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+  .stamp { margin: 0; font-size: 1.0625rem; line-height: 1.4; color: #fff; }
+  .status { display: inline-block; padding: 0.85rem 1.5rem; border-radius: 99rem; background: var(--orange); color: #2b0f00; font-weight: 600; }
+  .small { font-size: 1rem; margin-top: 0.9rem; }
+  .phone { width: min(100%, 20rem); padding: 0.6rem; border-radius: 3.4rem; background: #0c0c0e; box-shadow: 0 0 0 2px #55535c, 0 2rem 4rem rgb(0 0 0 / 0.35); }
+  .phone img { display: block; width: 100%; height: auto; border-radius: 2.85rem; }
+
+  .hero { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template: auto 1fr auto / 1.25fr 1fr; column-gap: 4vw; min-height: min(100svh, 56rem); padding: 1.25rem var(--side) 2.5rem; background: #26343a; color: #fff; }
+  .hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(100deg, rgb(12 24 30 / 0.82), rgb(12 24 30 / 0.45) 60%, rgb(12 24 30 / 0.15)), linear-gradient(transparent 60%, rgb(0 0 0 / 0.6)); }
+  nav { grid-column: 1 / -1; display: flex; align-items: center; gap: clamp(1rem, 3vw, 2rem); font-size: 1rem; font-weight: 500; }
+  nav a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; }
+  nav a:hover { text-decoration: underline; }
+  .brand { gap: 0.7rem; margin-right: auto; font-size: 1.25rem; font-weight: 600; }
+  .brand img { border-radius: 0.6rem; }
+  .pitch { align-self: center; padding-block: 3rem; }
+  .hero .stamp { grid-row: 3; }
+  .hero .phone { grid-area: 2 / 2 / 4 / 3; justify-self: center; align-self: start; margin: 1.5rem 0 -14rem; }
+
+  section { overflow: clip; padding: clamp(4rem, 9vw, 8rem) var(--side); }
+  .write { display: grid; grid-template-columns: 1fr 1.25fr; gap: 3rem 5vw; align-items: center; background: var(--violet); color: #fff; }
+  .write .phone { justify-self: center; }
+  .stamped { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; min-height: min(90svh, 48rem); padding-block: clamp(3rem, 6vw, 5rem) 2.5rem; background: #1d5a9e; color: #fff; }
+  .stamped::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgb(8 40 84 / 0.6), rgb(8 40 84 / 0.05) 55%, rgb(0 0 0 / 0.65)); }
+  .missing { background: var(--orange); color: #2b0f00; }
+  .missing ul { display: flex; flex-wrap: wrap; gap: 0.25rem 2.25rem; margin: 2rem 0 0; padding: 0; list-style: none; font-size: clamp(1.6rem, 4.2vw, 3.25rem); line-height: 1.2; letter-spacing: -0.02em; }
+  .missing li { text-decoration: line-through; text-decoration-thickness: 0.07em; }
+  .missing p { margin-top: 2.5rem; }
+  .year { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 3rem 4vw; align-items: center; background: var(--olive); color: #f6f2d6; }
+  .year .phone { justify-self: center; }
+  .second { translate: 0 2.5rem; }
+  .price { display: grid; grid-template-columns: 1fr 1.25fr; gap: 2rem 5vw; align-items: center; background: #fff; }
+  .figure { margin: 0; color: var(--violet); font-size: clamp(7rem, 20vw, 15rem); font-weight: 600; line-height: 0.85; letter-spacing: -0.06em; }
+  .once { margin-top: 1.25rem; font-size: 1.375rem; }
+  .questions { background: #ebe7f1; }
+  dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 2.5rem 4vw; margin: 2.5rem 0 0; }
+  dt { font-size: 1.25rem; font-weight: 600; }
+  dd { margin: 0.5rem 0 0; }
+  footer { padding: 3rem var(--side); background: var(--maroon); color: #fff; font-size: 1rem; }
+  footer p { max-width: 48rem; }
+  footer p:first-child { margin: 0; font-size: 1.25rem; }
+
+  @media (max-width: 56rem) {
+    .hero { display: block; }
+    .hero::before { background: linear-gradient(rgb(12 24 30 / 0.8), rgb(12 24 30 / 0.6)); }
+    .pitch { padding-block: 3.5rem 2rem; }
+    .hero .phone { margin: 2.5rem auto -10rem; }
+    .hero .stamp { display: none; } /* The phone covers the corner it would sit in. */
+    .write, .price { grid-template-columns: minmax(0, 1fr); }
+    .write .phone { order: 1; }
+    .year { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem 1rem; }
+    .year > div:first-child { grid-column: 1 / -1; }
+    .year .phone { padding: 0.35rem; border-radius: 2rem; }
+    .year .phone img { border-radius: 1.7rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>

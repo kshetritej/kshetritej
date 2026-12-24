@@ -10,6 +10,14 @@ export const work = [
     line: 'Content system for travel agencies',
   },
   {
+    slug: 'aunlike',
+    artId: 11311,
+    art: 'John Frederick Kensett, Lake George, 1869',
+    name: 'Aunlike',
+    url: 'https://kshetritej.com.np/aunlike/',
+    line: 'A private journal for iPhone',
+  },
+  {
     slug: 'launchbunch',
     artId: 435683,
     art: 'Arnold Böcklin, Island of the Dead, 1880',
