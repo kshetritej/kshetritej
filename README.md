@@ -11,15 +11,3 @@ I build and ship web products at [Basilpot](https://basilpot.com).
 - [**Writing**](https://kshetritej.com.np/writing/): essays and technical notes.
 
 [Portfolio](https://kshetritej.com.np) · [X](https://x.com/kshetritej_) · [LinkedIn](https://linkedin.com/in/kshetritej)
-
-## Site
-
-The source for [kshetritej.com.np](https://kshetritej.com.np). Home page content lives in `src/data/site.ts`; posts come from the [Fullbleed](https://fullbleed.basilpot.com) CMS at build time.
-
-```bash
-cp .env.example .env   # add your Fullbleed publishable key
-pnpm install
-pnpm dev
-```
-
-On Cloudflare, set `FULLBLEED_API_KEY` as a **build** environment variable.
