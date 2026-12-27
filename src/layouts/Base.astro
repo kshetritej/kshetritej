@@ -5,7 +5,7 @@ import '@fontsource/redaction-35/latin-400.css';
 import Sidebar from '../components/Sidebar.astro';
 import Shelf from '../components/Shelf.astro';
 import Leaves from '../components/Leaves.astro';
-import { CONTACT } from '../data/site';
+import { CONTACT, WHATSAPP } from '../data/site';
 
 interface Props {
   title?: string;
@@ -104,6 +104,7 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
       <a href="/#work" aria-label="Work" data-tip="work"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h24v24H4z"/><path d="M16 4 28 16 16 28 4 16z"/><path d="M13 13h6v6h-6z" fill="currentColor"/></svg></a>
       <a href="/writing/" aria-label="Marginalia" data-tip="marginalia"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="16" cy="16" r="12"/><path d="M16 4v24"/><path d="M16 4a12 12 0 0 1 0 24z" fill="currentColor"/><circle cx="10.5" cy="16" r="2" fill="currentColor"/></svg></a>
       <a class="call" href={CONTACT}>Book a 15 min call<small>cal.com/heytej/15min</small></a>
+      <a class="call" href={WHATSAPP}>WhatsApp<small>+977 9841328947</small></a>
       <Shelf />
     </header>
     <div class:list={["layout", { home: Astro.url.pathname === '/', other: Astro.url.pathname !== '/' }]}>
@@ -142,6 +143,7 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
   .nav a { padding: 0.9rem 0; }
   .nav a { text-decoration: none; }
   .nav .call { flex-basis: 100%; margin-top: 2rem; padding: 0.9rem; border: 1px solid var(--accent); background: var(--accent); color: #fff; font-weight: 600; font-size: 0.875rem; }
+  .nav .call + .call { margin-top: 0.5rem; }
   .nav .call small { display: block; font-weight: 400; color: #fff; overflow-wrap: anywhere; }
   .nav .call:hover { text-decoration: none; background: #a80f2e; border-color: #a80f2e; }
   .nav a:not(.call):hover { color: var(--accent); }
@@ -169,13 +171,18 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
     .nav { position: sticky; top: 0; z-index: 1; width: auto; margin: 0; box-sizing: border-box; justify-content: space-between; gap: 1rem; padding: 1.1rem var(--gutter); background: #fff; border-top: 0; border-bottom: 1px solid var(--ink); }
     .nav a { padding: 0; border: 0; }
     .nav a[data-tip]::after { display: none; }
-    .nav .call { flex-basis: auto; margin: 0; padding: 0.35rem 0.75rem; }
+    .nav .call, .nav .call + .call { flex-basis: auto; margin: 0; padding: 0.35rem 0.75rem; }
     .nav .call small { display: none; }
     .nav { align-items: center; }
     .layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'main' 'intro' 'writing'; row-gap: 4rem; padding-block: 2.5rem; }
     .layout.home { grid-template-areas: 'intro' 'main' 'writing'; }
     /* The sidebar is the home page's intro on phones; other pages don't repeat it. */
     .layout.other { grid-template-areas: 'main'; }
+  }
+  /* Keeps both contact buttons on one row on phones. */
+  @media (max-width: 30rem) {
+    .nav { gap: 0.5rem; }
+    .nav .call, .nav .call + .call { padding-inline: 0.5rem; font-size: 0.75rem; }
   }
   .lede { color: var(--faint); margin-bottom: 2.5rem; }
 </style>
