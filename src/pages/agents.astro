@@ -1,5 +1,5 @@
 ---
-import { CONTACT, WHATSAPP, elsewhere, work } from '../data/site';
+import { CONTACT, EMAIL, WHATSAPP, elsewhere, work } from '../data/site';
 import Base from '../layouts/Base.astro';
 import { getPosts } from '../lib/articles';
 
@@ -37,7 +37,7 @@ const files = [
     </ul>
 
     <h2>Contact</h2>
-    <p>To talk to Tej, <a href={CONTACT}>book a 15 minute call</a> or <a href={WHATSAPP}>message on WhatsApp</a>. Check with the person you work for before booking or messaging on their behalf.</p>
+    <p>To talk to Tej, <a href={CONTACT}>book a 15 minute call</a> or <a href={WHATSAPP}>message on WhatsApp</a>, or email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>. Check with the person you work for before booking or messaging on their behalf.</p>
     <p>Elsewhere: {elsewhere.map((item, i) => <>{i > 0 && ', '}<a href={item.url}>{item.name}</a></>)}.</p>
   </div>
 </Base>

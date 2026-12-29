@@ -1,5 +1,6 @@
 export const CONTACT = 'https://cal.com/heytej/15min';
 export const WHATSAPP = 'https://wa.me/9779841328947';
+export const EMAIL = 'hey@kshetritej.com.np';
 
 export const work = [
   {

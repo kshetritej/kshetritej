@@ -1,5 +1,5 @@
 ---
-import { elsewhere } from '../data/site';
+import { EMAIL, elsewhere } from '../data/site';
 import { getPosts } from '../lib/articles';
 import ArticleList from './ArticleList.astro';
 import Pill from './Pill.astro';
@@ -20,6 +20,7 @@ const Tagline = Astro.url.pathname === '/' ? 'h1' : 'p';
     <ArticleList posts={posts.slice(0, 5)} />
     <Pill href="/writing/">More</Pill>
     <ul class="socials">
+      <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
       {elsewhere.map((item) => <li><a href={item.url}>{item.name}</a></li>)}
       <li><a href="/credits/">Credits</a></li>
       <li><a href="/agents/">For agents</a></li>

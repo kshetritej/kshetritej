@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { CONTACT, WHATSAPP, elsewhere, work } from '../data/site';
+import { CONTACT, EMAIL, WHATSAPP, elsewhere, work } from '../data/site';
 import { getPosts } from '../lib/articles';
 
 export const GET: APIRoute = async ({ site }) => {
@@ -24,6 +24,7 @@ ${posts.map((post) => `- [${post.title}](${at(`/${post.slug}.md`)}): ${post.desc
 
 - [Book a 15 minute call](${CONTACT})
 - [Message on WhatsApp](${WHATSAPP})
+- [Email ${EMAIL}](mailto:${EMAIL})
 ${elsewhere.map((item) => `- [${item.name}](${item.url})`).join('\n')}
 
 ## Optional
